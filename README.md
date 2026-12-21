@@ -23,12 +23,12 @@ Every run folder has the same contents (see [runs/README.md](runs/README.md)): `
 
 ## Status
 
-| Case | Baseline grid (du Plessis) | Unstructured mesh |
+| Case | Baseline grid (du Plessis) | Unstructured mesh (medium) |
 |---|---|---|
-| 2D cylinder, Re 140 | done (v6) | in preparation |
-| 2D cylinder, Re 5000 | done (v9) | in preparation |
-| 3D cylinder, Re 140 | URANS stage | in preparation |
-| 3D cylinder, Re 5000 | not run | in preparation |
+| 2D cylinder, Re 140 | done (v6) | done |
+| 2D cylinder, Re 5000 | done (v9) | done |
+| 3D cylinder, Re 140 | URANS stage | not run |
+| 3D cylinder, Re 5000 | not run | done (URANS then IDDES) |
 | Windsor body | not run | in preparation |
 
 ## How to use
@@ -36,7 +36,7 @@ Every run folder has the same contents (see [runs/README.md](runs/README.md)): `
 1. Open a run folder, for example `runs/duplessis_structured/cyl2D_Re140/`.
 2. `setup/` holds the STAR-CCM+ Java macro and `config_history.txt`, the log of settings tried on the 2D cases. The formulations are in the Java macro. All parameters are stored in the automation tab, so you can change them after running the macro.
 3. `edited/` holds the exported monitor data after `tools/star_editor.py`. The script only reorders columns and rounds the physical time in the first column, because STAR-CCM+ sometimes writes 5.0 s as 4.99999999.
-4. `sim/` holds the `.sim` file of the final run (large files, see Git LFS below).
+4. `sim/` holds the `.sim` file of the final run for the baseline runs (large files, see Git LFS below). The unstructured runs do not include `.sim` files.
 5. From `postprocessing/matlab/`, set `folder_name` at the top of the script to a run's `edited/` folder.
 
 ## Large files

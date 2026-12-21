@@ -1,0 +1,25 @@
+case: cyl3D_Re5000
+mesh: unstructured
+mesh_level: medium
+mesh_file: mesh/unstructured/mesh_3D_v1_med.ccm   # archived on Zenodo, doi:10.5281/zenodo.25500346
+cells: 14314734
+solver: STAR-CCM+
+solver_version: "20.06"
+turbulence_model: URANS (SST k-omega) then IDDES (SST k-omega DES, Hybrid-BCD)
+time_step_s:
+  urans: 6.06e-5          # 0 to 0.2 s
+  iddes: 4.2e-5           # 0.2 to 1.2 s (Spalart and Streett: dx0 / U_max, CFL about 1 in the focus region)
+steps_per_shedding_cycle: null
+inner_iterations: 5       # both stages
+flow_time_s: 1.2          # 0.2 s URANS + 1.0 s IDDES
+averaging_window_s: "from 0.35 s (0.15 s washout after IDDES start)"
+wall_time: "134:42:50"    # total, from the mesh-study log
+cores: null
+machine: null
+run_date: null
+setup_macro: setup/simSetup_v8_3D_stage.java
+results:
+  Cd: null
+  St: null
+  shedding_frequency_Hz: null
+notes: "Staged run: URANS then IDDES, coupled CFL 50 in the IDDES stage. Time steps verified against Physical_Time.csv. Cd and St to be filled in from post-processing."
