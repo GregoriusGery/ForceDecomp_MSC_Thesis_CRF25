@@ -2,6 +2,8 @@
 
 Set the folder variable at the top of a script to a run's `edited/` folder (paths are relative to the repository root).
 
+The first three scripts below were written for the unstructured-mesh results only.
+
 | Script | Use |
 |---|---|
 | `compareDecomp_STAR_3D_tab_v1.m` | Energy, exergy and enthalpy decomposition of the 3D cylinder (`runs/unstructured/cyl3D_Re5000/edited`). Rebuilds nested CVs from contiguous slabs. |

@@ -12,7 +12,7 @@ inner_iterations: 5
 flow_time_s: 1.0
 averaging_window_s: 0.6  # field means in the macro; the decomposition averaging is set in post-processing
 wall_time: "01:31:51"  # medium mesh, mesh-study log
-cores: null
+cores: 64   # from the mesh-study log
 machine: null
 run_date: null
 setup_macro: setup/simSetup_v8.java

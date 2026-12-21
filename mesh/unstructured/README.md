@@ -35,6 +35,7 @@ The V7 medium 2D section, swept over a span of pi*D with a directed mesh (dz = 0
 
 - Re 140: medium versus extra-fine differs by -0.36 % in Cd and -0.61 % in shedding frequency. Extra-fine St 0.1806 sits within the experimental fits (0.1799 to 0.1809) and Qu et al. (0.181); Cd 1.3146 is 0.9 % above Qu et al. (1.303).
 - Re 5000: shedding frequency 185.1 +/- 3.7 Hz (St 0.236 +/- 0.005). Cd is 68 % and St 12 % above experiment and the 3D IDDES of du Plessis et al. (2025). This is a known 2D artefact, so the 2D Re 5000 case is a converged test bed and not a validation case.
+- Re 140 is a laminar flow, but every case is run with the SST k-omega turbulence model on (pseudo-laminar), so the log labels "laminar" describe the flow regime, not the model.
 - Grid Convergence Index method: Celik et al. (2008). The script is `postprocessing/matlab/GCI_cylinder.m`.
 
 ## Mesh-study log

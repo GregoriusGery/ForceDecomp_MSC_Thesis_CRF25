@@ -1,6 +1,8 @@
 # cyl2D_Re140: results summary
 
-Medium mesh (223,936 cells), dt = 2.5e-3 s, 8 s of flow time.
+Medium mesh (223,936 cells), dt = 2.5e-3 s, 8 s of flow time, 64 cores.
+
+The flow is laminar, but the SST k-omega turbulence model is kept on, as in all cases (pseudo-laminar setup).
 
 | Quantity | Medium mesh | Extrapolated (3 grids) | GCI fine | Reference |
 |---|---|---|---|---|

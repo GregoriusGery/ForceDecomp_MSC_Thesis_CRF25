@@ -1,6 +1,6 @@
 # cyl2D_Re5000: results summary
 
-Medium mesh (223,936 cells), dt = 6.06e-5 s, 1.0 s of flow time.
+Medium mesh (223,936 cells), dt = 6.06e-5 s, 1.0 s of flow time, 64 cores.
 
 | Quantity | Medium mesh | Extrapolated (3 grids) | GCI fine | Reference |
 |---|---|---|---|---|
