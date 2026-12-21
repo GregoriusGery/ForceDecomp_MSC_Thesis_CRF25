@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite them as below."
+title: "ForceDecomp MSc thesis: far-field thermodynamic drag decomposition of canonical bluff bodies and automotive flows"
+type: software
+authors:
+  - family-names: Gavindra
+    given-names: Gery
+repository-code: "https://github.com/GregoriusGery/ForceDecomp_MSC_Thesis_CRF25"
+license: MIT

@@ -1,0 +1,22 @@
+case: cyl2D_Re140          # cyl2D_Re140 | cyl2D_Re5000 | cyl3D_Re140 | cyl3D_Re5000 | windsor
+mesh: unstructured         # duplessis_structured | unstructured
+mesh_level: fine           # coarse | medium | fine | n/a
+mesh_file: mesh/unstructured/mesh_2D_VSC_7_med.ccm
+cells: null
+solver: STAR-CCM+
+solver_version: null
+turbulence_model: null     # laminar | URANS ... | IDDES
+time_step_s: null
+steps_per_shedding_cycle: null
+inner_iterations: null
+flow_time_s: null
+averaging_window_s: null
+cores: null
+machine: null              # Delta2 | Crescent
+run_date: null
+setup_macro: setup/simSetup_vX.java
+results:
+  Cd: null
+  St: null
+  shedding_frequency_Hz: null
+notes: ""

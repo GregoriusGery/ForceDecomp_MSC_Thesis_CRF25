@@ -1,0 +1,16 @@
+surface_growth_rate: 1.1
+max_size_percent: 1000
+domain_2D:
+  upstream_D: 50
+  lateral_D: 50
+  downstream_D: 200
+levels:
+  coarse: {boi_percent_Lref: [8, 20, 50],    curvature_pts_per_circle: 36,  cells_2D: null}
+  medium: {boi_percent_Lref: [4, 10, 25],    curvature_pts_per_circle: 72,  cells_2D: 552045}
+  fine:   {boi_percent_Lref: [2, 5, 12.5],   curvature_pts_per_circle: 144, cells_2D: 2188169}
+prism_layers:
+  first_cell_height: from the Re 5000 case
+  stretch_ratio: 1.1
+  last_layer_matches: innermost BOI size
+  total_thickness_max_D: 0.5
+domain_3D: null   # TODO: fill in
