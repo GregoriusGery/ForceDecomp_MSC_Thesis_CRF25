@@ -1,0 +1,16 @@
+# STAR-CCM+ backups and logs
+*.sim~
+*.sim.bak
+*.log
+# scratch
+_to_delete/
+*.asv
+*.autosave
+.DS_Store
+Thumbs.db
+
+# Large files left out until uploaded via LFS / Zenodo (remove these lines when ready)
+/_to_delete/2D_re140_v6.sim~
+/mesh/unstructured/mesh_3D_v1_med.ccm
+/runs/duplessis_structured/cyl2D_Re140/sim/2D_re140_v6.sim
+/runs/duplessis_structured/cyl2D_Re5000/sim/2d_re5000_v9.sim

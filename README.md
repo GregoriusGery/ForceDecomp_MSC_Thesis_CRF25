@@ -1,18 +1,56 @@
-Simulation files for "Far-Field Thermodynamic Drag Decomposition of Canonical Bluff Bodies and Automotive Flows" Thesis by Gery Gavindra
-in the scope of the Force Decomposition Project at Cranfield University in collaboration with Ford Motor Company.
+# Far-Field Thermodynamic Drag Decomposition of Canonical Bluff Bodies and Automotive Flows
 
-How to use these files:
-1. In each file case, there are several files, which are:
-    - #config.txt -> this contains the experimentation history (especially on the 2D cases)
-    - simSetup_[version].java -> Java script to setup the simulation file on STAR-CCM+
-    - result folder -> the raw data for the last successful simulation
-    - included in the result folder is a Python script used to tidy up the raw exported data from STAR-CCM+
-      This only reorders the columns and rounds up the physical time in the first column (sometimes STAR-CCM results save the time with .99999, e.g., time at 5.0s saved as 4.99999999)
-    - the .sim file of the latest simulation
-2. The formulations used for the simulations are included in the associated Java scripts of each case. Use this to replicate the same simulation.
-   The simulation is set up so all necessary parameters are stored in the automation tab, so you can easily modify some parameters by first running the Java script.
-3. The included MATLAB scripts are used to do the post-processing. This includes loading the data, calculating the Strouhal number, and plotting all the decompositions.
+Simulation set-ups, meshes and post-processing for the MSc thesis of Gery Gavindra (Cranfield University, 2026), part of the Force Decomposition Project in collaboration with Ford Motor Company.
 
-Currently, the result for the 3D vortex-shedding cylinder is not yet available. We will upload it as soon as it is finished, along with the Windsor body case.
+The thesis applies a far-field exergy/enthalpy drag decomposition with nested control volumes to the 2D and 3D circular cylinder at Re 140 and Re 5000, then to the Windsor squareback body. STAR-CCM+ runs are set up with Java macros; post-processing is in MATLAB and Python.
 
-Any question, feel free to contact me at ggerygavindra@gmail.com
+## Repository layout
+
+```
+mesh/
+  duplessis_structured/   structured grids from J. du Plessis (baseline)
+  unstructured/           unstructured mesh family and its settings
+runs/
+  duplessis_structured/   cases run on the baseline grids
+  unstructured/           cases run on the unstructured meshes
+  _template/              metadata.yml template for a new run
+postprocessing/
+  matlab/                 decomposition plots, Strouhal number, STAR vs Fluent
+docs/                     method notes and figures
+```
+
+Every run folder has the same contents (see [runs/README.md](runs/README.md)): `setup/`, `sim/`, `edited/`, `tools/`, `metadata.yml`, `results.md`.
+
+## Status
+
+| Case | Baseline grid (du Plessis) | Unstructured mesh |
+|---|---|---|
+| 2D cylinder, Re 140 | done (v6) | in preparation |
+| 2D cylinder, Re 5000 | done (v9) | in preparation |
+| 3D cylinder, Re 140 | URANS stage | in preparation |
+| 3D cylinder, Re 5000 | not run | in preparation |
+| Windsor body | not run | in preparation |
+
+## How to use
+
+1. Open a run folder, for example `runs/duplessis_structured/cyl2D_Re140/`.
+2. `setup/` holds the STAR-CCM+ Java macro and `config_history.txt`, the log of settings tried on the 2D cases. The formulations are in the Java macro. All parameters are stored in the automation tab, so you can change them after running the macro.
+3. `edited/` holds the exported monitor data after `tools/star_editor.py`. The script only reorders columns and rounds the physical time in the first column, because STAR-CCM+ sometimes writes 5.0 s as 4.99999999.
+4. `sim/` holds the `.sim` file of the final run (large files, see Git LFS below).
+5. From `postprocessing/matlab/`, set `folder_name` at the top of the script to a run's `edited/` folder.
+
+## Large files
+
+`.sim` and `.ccm` files are tracked with Git LFS (`git lfs install` before cloning). Files too large for LFS are listed in the mesh README with a download link.
+
+## Credits
+
+The baseline grids, domain definitions and 2D time-step approach come from the work of Justin du Plessis. Please cite his thesis and papers alongside this repository (see `CITATION.cff`).
+
+## License
+
+MIT, see `LICENSE`. Third-party meshes keep their original terms.
+
+## Contact
+
+ggerygavindra@gmail.com
