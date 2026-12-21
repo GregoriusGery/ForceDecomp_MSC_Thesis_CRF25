@@ -41,7 +41,7 @@ Every run folder has the same contents (see [runs/README.md](runs/README.md)): `
 
 ## Large files
 
-`.sim` and `.ccm` files are tracked with Git LFS (`git lfs install` before cloning). Files too large for LFS are listed in the mesh README with a download link.
+`.sim` files are tracked with Git LFS (`git lfs install` before cloning). The large meshes, including the 3D mesh, are archived on Zenodo: [10.5281/zenodo.25500346](https://doi.org/10.5281/zenodo.25500346). See `mesh/unstructured/README.md`.
 
 ## Credits
 

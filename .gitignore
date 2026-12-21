@@ -9,6 +9,6 @@ _to_delete/
 .DS_Store
 Thumbs.db
 
-# Large files left out until uploaded via LFS / Zenodo (remove these lines when ready)
+# Large files not stored in git: hosted on Zenodo, doi:10.5281/zenodo.25500346
 /_to_delete/2D_re140_v6.sim~
 /mesh/unstructured/mesh_3D_v1_med.ccm

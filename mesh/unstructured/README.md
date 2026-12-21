@@ -22,5 +22,6 @@ Common: surface growth rate 1.1, maximum size 1000 %, domain matching the baseli
 ## Files
 
 - `mesh_2D_VSC_7_med.ccm`: 2D medium mesh.
-- `mesh_3D_v1_med.ccm`: 3D medium mesh (about 2 GB, too large for normal GitHub use; see download link below once uploaded).
-- Download link for files not stored in git: TODO.
+- `mesh_3D_v1_med.ccm`: 3D medium mesh (about 1.9 GB). Too large for GitHub, so it is not stored in this repository.
+
+The large meshes are archived on Zenodo: [10.5281/zenodo.25500346](https://doi.org/10.5281/zenodo.25500346). Download them into this folder to run the cases.

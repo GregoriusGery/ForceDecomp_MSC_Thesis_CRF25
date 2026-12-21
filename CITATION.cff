@@ -7,3 +7,10 @@ authors:
     given-names: Gery
 repository-code: "https://github.com/GregoriusGery/ForceDecomp_MSC_Thesis_CRF25"
 license: MIT
+references:
+  - type: dataset
+    title: "Unstructured STAR-CCM+ meshes for far-field exergy drag decomposition of a circular cylinder (Re 140 and Re 5000)"
+    authors:
+      - family-names: Gavindra
+        given-names: Gery
+    doi: "10.5281/zenodo.25500346"
