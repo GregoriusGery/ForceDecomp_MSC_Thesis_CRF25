@@ -1,16 +1,25 @@
-surface_growth_rate: 1.1
-max_size_percent: 1000
+# Final 2D family: V7 (boxy BOI). Development history is in README.md.
+version: V7
+solver_version: "STAR-CCM+ 20.06"
+cell_type_2D: quad
 domain_2D:
+  type: wide, pressure-outlet sides
   upstream_D: 50
   lateral_D: 50
   downstream_D: 200
-levels:
-  coarse: {boi_percent_Lref: [8, 20, 50],    curvature_pts_per_circle: 36,  cells_2D: null}
-  medium: {boi_percent_Lref: [4, 10, 25],    curvature_pts_per_circle: 72,  cells_2D: 552045}
-  fine:   {boi_percent_Lref: [2, 5, 12.5],   curvature_pts_per_circle: 144, cells_2D: 2188169}
-prism_layers:
-  first_cell_height: from the Re 5000 case
-  stretch_ratio: 1.1
-  last_layer_matches: innermost BOI size
-  total_thickness_max_D: 0.5
-domain_3D: null   # TODO: fill in
+production_level: medium
+levels_2D:
+  coarse:     {cells: 60504,   boi_1_percent_Lref: 10,   curvature_pts_per_circle: 90,  dt_Re140_s: 5.0e-3,  dt_Re5000_s: 1.212e-4}
+  medium:     {cells: 223936,  boi_1_percent_Lref: 5,    curvature_pts_per_circle: 180, dt_Re140_s: 2.5e-3,  dt_Re5000_s: 6.06e-5}
+  fine:       {cells: 851737,  boi_1_percent_Lref: 2.5,  curvature_pts_per_circle: 360, dt_Re140_s: 1.25e-3, dt_Re5000_s: 3.03e-5}
+  extra_fine: {cells: 3252608, boi_1_percent_Lref: 1.25, curvature_pts_per_circle: 720, dt_Re140_s: 6.25e-4, dt_Re5000_s: null}
+mesh_3D_v1:
+  cells: 14314734
+  construction: V7 medium 2D section, directed-mesh sweep over the span
+  span: pi*D
+  dz_D: 0.05
+  layers: 63
+  spanwise_faces: periodic (set in the mesh)
+  prism_layers: cylinder only
+  file: mesh_3D_v1_med.ccm
+  archive_doi: 10.5281/zenodo.25500346

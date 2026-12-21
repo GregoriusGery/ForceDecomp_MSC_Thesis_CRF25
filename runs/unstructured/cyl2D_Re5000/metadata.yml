@@ -1,0 +1,23 @@
+case: cyl2D_Re5000
+mesh: unstructured
+mesh_level: medium
+mesh_file: mesh/unstructured/mesh_2D_VSC_7_med.ccm
+cells: 223936
+solver: STAR-CCM+
+solver_version: "20.06"
+turbulence_model: SST k-omega URANS
+time_step_s: 6.06e-5
+steps_per_shedding_cycle: approx. 100 (sized from an expected f_shed of 165 Hz)
+inner_iterations: 5
+flow_time_s: 1.0
+averaging_window_s: 0.6  # field means in the macro; the decomposition averaging is set in post-processing
+wall_time: "01:31:51"  # medium mesh, mesh-study log
+cores: 64   # from the mesh-study log
+machine: null
+run_date: null
+setup_macro: setup/simSetup_v8.java
+results:
+  Cd: 1.64317          # medium mesh, from the mesh-study log
+  St: 0.2403           # f * D / U_inf
+  shedding_frequency_Hz: 188.4938
+notes: "Setup macro time step and mesh file were corrected to the medium values; time step verified against Physical_Time.csv. 2D Re 5000 over-predicts Cd and St versus experiment (known 2D artefact); it is a test bed, not a validation case."
