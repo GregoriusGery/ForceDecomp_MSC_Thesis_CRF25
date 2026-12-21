@@ -10,5 +10,4 @@ _to_delete/
 Thumbs.db
 
 # Large files not stored in git: hosted on Zenodo, doi:10.5281/zenodo.25500346
-/_to_delete/2D_re140_v6.sim~
 /mesh/unstructured/mesh_3D_v1_med.ccm
